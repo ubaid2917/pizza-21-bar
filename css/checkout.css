@@ -1,0 +1,8 @@
+.checkout { width: min(480px, calc(100% - 32px)); max-height: 94dvh; padding: 24px; overflow-y: auto; }
+.checkout-head { display: flex; align-items: center; justify-content: space-between; }
+.payment { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--tile); }
+.checkout-total { display: flex; justify-content: space-between; margin-top: 16px; font-size: 21px; font-weight: 700; }
+.checkout-error { min-height: 24px; margin: 6px 0; color: var(--red); font-weight: 600; }
+.checkout .button-wide + .button-wide { margin-top: 10px; }
+@media (max-width: 640px) { .checkout { width: 100%; } }
+.checkout-sent p { margin: 14px 0 22px; font-size: 18px; }

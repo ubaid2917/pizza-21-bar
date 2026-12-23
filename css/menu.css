@@ -1,0 +1,51 @@
+.shop { display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(1384px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+@media (min-width: 1100px) { .shop { grid-template-columns: minmax(0, 1fr) 350px; gap: 40px; } }
+
+.menu { padding-bottom: 72px; }
+.menu section { padding-top: 18px; }
+.menu section + section { padding-top: 48px; }
+.menu h2 { margin-bottom: 18px; }
+
+/* Two cards a row on phones. On wide screens four, or three for the bigger pizza and deal pictures. */
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+@media (min-width: 860px) {
+  .items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 18px; }
+  .pizza .items, .deals .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card { position: relative; display: flex; flex-direction: column; }
+.card-image { overflow: hidden; border-radius: 16px; background: var(--tile); }
+.card-image img { width: 100%; height: auto; transition: transform .25s ease-out; }
+.card:hover .card-image img { transform: scale(1.04); }
+.card h3 { margin-top: 12px; }
+.card p { margin: 3px 0 10px; color: var(--soft-ink); font-size: 15px; line-height: 1.4; }
+.card-buy { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.price { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.price small { color: var(--soft-ink); font-size: 14px; font-weight: 400; }
+.card .button { min-height: 44px; padding: 8px 16px; }
+.card .button:hover, .card .button.is-added { background: var(--red); color: var(--white); }
+/* The button covers the card, so tapping the picture works too */
+.card .button::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+
+.sold-out { display: flex; align-items: center; min-height: 44px; color: var(--soft-ink); font-weight: 600; }
+.is-sold-out .card-image { opacity: .45; }
+
+/* Deals are the main offer: bigger type and red buttons */
+.deals h3 { font-size: 20px; }
+.deals .price { font-size: 21px; letter-spacing: -.02em; }
+.deals .price small { display: block; color: var(--red); font-weight: 600; letter-spacing: 0; }
+.deals .button { background: var(--red); color: var(--white); }
+.deals .button:hover, .deals .button.is-added { background: var(--red-dark); }
+
+.no-results { padding: 56px 0; }
+.no-results p { margin: 8px 0 18px; }
+
+@media (max-width: 560px) {
+  /* Deals become rows, text left and picture right, so the pizzas are not far down */
+  .deals .items { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .deals .card { display: grid; grid-template-columns: minmax(0, 1fr) 136px; column-gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .deals .card-image { grid-area: 1 / 2 / 4 / 3; display: grid; align-items: center; }
+  .deals .card h3 { margin-top: 0; }
+  .deals .price { font-size: 19px; }
+  .menu section:not(.deals) .card-buy { flex-direction: column; align-items: stretch; }
+}

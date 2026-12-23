@@ -1,0 +1,38 @@
+.site-header {
+  position: sticky; top: 0; z-index: 20; height: var(--header);
+  display: flex; align-items: center; gap: 24px; padding: 0 var(--gutter); background: var(--white);
+}
+
+.search { position: relative; flex: 1; max-width: 520px; margin-inline: auto; }
+.search svg { position: absolute; left: 14px; top: 12px; width: 22px; fill: none; stroke: var(--soft-ink); stroke-width: 2; stroke-linecap: round; }
+.search input { width: 100%; height: 46px; padding: 0 14px 0 46px; border: 1px solid transparent; border-radius: 12px; background: var(--tile); color: inherit; font: 16px var(--font); }
+.search input::placeholder { color: var(--soft-ink); }
+.search input:focus { border-color: var(--ink); background: var(--white); outline: 0; }
+
+.header-phone { display: none; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cart-toggle span { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--red); color: var(--white); font-size: 14px; }
+
+/* Category bar */
+.categories {
+  position: sticky; top: var(--header); z-index: 15;
+  display: flex; gap: 8px; padding: 14px var(--gutter); overflow-x: auto; scrollbar-width: none; background: var(--white);
+}
+.categories a { flex: none; display: flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tile); font-weight: 600; text-decoration: none; }
+.categories a:hover { background: var(--line); }
+.categories a[aria-current] { background: var(--ink); color: var(--white); }
+
+.site-footer { padding: 40px var(--gutter); border-top: 1px solid var(--line); }
+.site-footer dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 22px 32px; margin: 26px 0; }
+.site-footer dt { font-weight: 600; }
+.site-footer dd, .site-footer p { color: var(--soft-ink); }
+.site-footer > a { display: inline-block; padding: 12px 0; font-weight: 600; }
+
+@media (max-width: 1099px) { .site-footer { padding-bottom: 110px; } } /* room for the cart bar */
+@media (min-width: 1100px) { .cart-toggle { display: none; } .header-phone { display: block; } }
+@media (max-width: 700px) {
+  :root { --header: 124px; }
+  html { scroll-padding-top: 208px; }
+  .site-header { flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-content: center; }
+  .search { order: 3; flex: 0 0 100%; max-width: none; }
+  .cart-toggle { min-height: 44px; padding: 6px 14px; margin-right: -4px; background: none; }
+}

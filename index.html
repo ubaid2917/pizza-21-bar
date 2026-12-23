@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pizza 21 Bar</title>
+  <meta name="claude:search" content="Food ordering website for Pizza 21 Bar, a pizza and burger shop. Visitors browse deals, pizzas, burgers, sides and drinks with pictures, choose size, crust and extras, fill a cart, and send the order on WhatsApp for delivery or pickup. Clean white restaurant menu with a yellow banner, similar to a food delivery app, with sample prices. Its admin panel has live orders, menu editing, sales and kitchen stock.">
+  <meta name="description" content="Order pizza, burgers and deals from Pizza 21 Bar for delivery or pickup.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/item.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Skip to the menu</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Pizza <b>21</b> Bar</a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="search" placeholder="Search pizza, burgers, fries" aria-label="Search the menu">
+    </label>
+    <a class="header-phone" id="header-phone"></a>
+    <button class="button cart-toggle" type="button" data-open-cart>Cart <span data-cart-count>0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Hot pizza and burgers at your door</h1>
+        <p>Pick a deal or build your own order. Delivery or pickup.</p>
+        <div class="hero-actions">
+          <a class="button button-red" href="#deals">See the deals</a>
+          <a class="button" href="#pizza">Order a pizza</a>
+        </div>
+      </div>
+      <img class="hero-image" src="images/hero.webp" width="1176" height="875" alt="Pizza with pepperoni and tikka, two burgers, fries and a drink">
+    </section>
+
+    <nav class="categories" id="categories" aria-label="Menu categories"></nav>
+
+    <div class="shop">
+      <div class="menu" id="menu"></div>
+
+      <aside class="cart" id="cart" aria-labelledby="cart-title">
+        <div class="cart-head">
+          <h2 id="cart-title">Your cart</h2>
+          <button class="icon-button cart-close" type="button" data-close-cart aria-label="Close cart">&times;</button>
+        </div>
+        <fieldset class="switch" id="order-type">
+          <legend class="visually-hidden">Delivery or pickup</legend>
+          <label><input type="radio" name="order-type" id="type-delivery" value="Delivery" checked><span>Delivery</span></label>
+          <label><input type="radio" name="order-type" id="type-pickup" value="Pickup"><span>Pickup</span></label>
+        </fieldset>
+        <div id="cart-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="visit">
+    <span class="logo">Pizza <b>21</b> Bar</span>
+    <dl id="shop-details"></dl>
+    <p>Sample menu, prices and shop details, to be replaced with the shop's own.</p>
+    <a href="admin.html">Admin panel</a>
+  </footer>
+
+  <button class="cart-bar" id="cart-bar" type="button" data-open-cart hidden></button>
+
+  <dialog class="item" id="item" aria-labelledby="item-name"></dialog>
+
+  <dialog class="checkout" id="checkout" aria-labelledby="checkout-title">
+    <div class="checkout-head">
+      <h2 id="checkout-title">Checkout</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Close checkout">&times;</button>
+    </div>
+    <div id="checkout-form">
+      <label class="field">Your name <input id="customer-name" autocomplete="name"></label>
+      <label class="field">Mobile number <input id="customer-phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></label>
+      <label class="field" id="address-field">Delivery address <textarea id="customer-address" rows="2" autocomplete="street-address"></textarea></label>
+      <label class="field">Note for the kitchen <input id="customer-note" placeholder="Optional"></label>
+      <p class="payment">Pay in cash when you get your order.</p>
+      <p class="checkout-total"><span>Total</span><strong id="checkout-total"></strong></p>
+      <p class="checkout-error" id="checkout-error" role="alert"></p>
+      <a class="button button-red button-wide" id="send-order" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <button class="button button-wide" type="button" id="copy-order">Copy order text</button>
+    </div>
+    <div class="checkout-sent" id="checkout-sent" hidden>
+      <p>Order <strong id="sent-number"></strong> is ready in WhatsApp. Press send there so the shop gets it.</p>
+      <a class="button button-red button-wide" id="open-again" target="_blank" rel="noopener">Open WhatsApp again</a>
+      <button class="button button-wide" type="button" data-close-dialog>Back to the menu</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

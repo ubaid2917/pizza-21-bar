@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin, Pizza 21 Bar</title>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin/layout.css">
+  <link rel="stylesheet" href="css/admin/forms.css">
+  <link rel="stylesheet" href="css/admin/orders.css">
+  <link rel="stylesheet" href="css/admin/menu.css">
+  <link rel="stylesheet" href="css/admin/sales.css">
+  <link rel="stylesheet" href="css/admin/stock.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <aside class="side">
+    <a class="logo" href="index.html">Pizza <b>21</b> Bar</a>
+    <nav class="side-nav" id="side-nav" aria-label="Admin">
+      <a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Orders <span class="count" id="new-count" hidden></span></a>
+      <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 6q9-6 18 0zM5 9q7-4 14 0"/><circle cx="11" cy="12" r="1"/><circle cx="13.5" cy="15" r="1"/></svg>Menu</a>
+      <a href="#sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>Sales</a>
+      <a href="#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>Stock <span class="count" id="low-count" hidden></span></a>
+    </nav>
+    <a class="side-link" href="index.html">Open the website</a>
+  </aside>
+
+  <main class="view" id="view" tabindex="-1"></main>
+
+  <footer class="data-note" id="data-note">
+    <p>Sample orders and stock. Everything is saved in this browser only.</p>
+    <button type="button" class="text-button" id="clear-orders">Remove all orders</button>
+    <button type="button" class="text-button" id="load-sample">Reset to sample data</button>
+  </footer>
+
+  <dialog class="panel" id="panel" aria-labelledby="panel-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="js/admin/main.js"></script>
+</body>
+</html>

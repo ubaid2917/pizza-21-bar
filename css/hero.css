@@ -1,0 +1,20 @@
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px;
+  max-width: 1384px; margin: 8px auto 0; width: calc(100% - var(--gutter) * 2);
+  border-radius: 24px; background: var(--yellow); overflow: hidden;
+}
+.hero-text { padding: 44px 0 44px clamp(24px, 4vw, 60px); }
+.hero h1 { max-width: 12ch; font-size: clamp(36px, 4.3vw, 60px); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+.hero p { margin: 16px 0 26px; max-width: 24ch; font-size: 18px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions .button:not(.button-red) { background: var(--white); }
+.hero-actions .button:not(.button-red):hover { background: var(--ink); }
+.hero-image { width: 100%; max-width: 600px; height: auto; padding: 20px 28px 20px 0; justify-self: end; }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; border-radius: 20px; }
+  .hero-text { padding: 24px 20px 0; }
+  .hero h1 { max-width: none; font-size: 34px; }
+  .hero p { margin: 10px 0 16px; max-width: none; font-size: 16px; }
+  .hero-image { max-width: 440px; padding: 14px 14px 12px; justify-self: center; }
+}

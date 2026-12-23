@@ -1,0 +1,46 @@
+/* Three columns, in the order the food moves */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.column h2 { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--tile); font-size: 17px; }
+.column-new h2 { background: var(--yellow); }
+.column-ready h2 { background: #d9f0e2; }
+.column ul { display: grid; gap: 14px; }
+.column > ul { margin-top: 14px; }
+.column-empty { padding: 18px 16px; color: var(--soft-ink); }
+
+.order-card { padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 16px; }
+.order-top { display: flex; align-items: center; justify-content: space-between; color: var(--soft-ink); }
+.order-number { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 20px var(--font); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; cursor: pointer; }
+.order-number:hover { text-decoration-color: currentColor; }
+.is-late { color: var(--red); font-weight: 700; }
+
+.order-card .order-lines, .panel .order-lines { display: grid; gap: 8px; margin: 4px 0 0; }
+.order-lines li { display: grid; grid-template-columns: 30px minmax(0, 1fr); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.order-lines small { font-weight: 400; }
+.order-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fff3d1; font-weight: 600; }
+.order-missing { margin-top: 12px; color: var(--red); font-weight: 600; }
+.order-customer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.order-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.order-foot strong { font-size: 18px; }
+
+.order-table .order-number { min-height: 0; font-size: 16px; }
+.order-table td:last-child { white-space: nowrap; font-weight: 600; }
+.status { display: inline-block; padding: 3px 10px; border-radius: 9px; background: var(--tile); font-weight: 600; white-space: nowrap; }
+.status-new { background: var(--yellow); }
+.status-ready, .status-done { background: #d9f0e2; color: var(--green); }
+.status-cancelled { background: #fbe3df; color: var(--red-dark); }
+
+.order-meta { margin: 0 0 14px; }
+.order-sums { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.order-sums div { display: flex; justify-content: space-between; padding: 3px 0; }
+.order-sums div:last-child { font-size: 18px; font-weight: 700; }
+.order-steps { margin-top: 12px; color: var(--soft-ink); }
+
+@media (max-width: 1000px) { .board { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+@media (min-width: 640px) and (max-width: 1000px) { .column > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media (max-width: 760px) {
+  .order-table thead { display: none; }
+  .order-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .order-table td { padding: 0; border: 0; }
+  .order-table td:nth-child(2) { text-align: right; color: var(--soft-ink); }
+  .order-table td:nth-child(4) { grid-column: 1 / -1; }
+}

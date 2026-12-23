@@ -1,0 +1,42 @@
+.panel { width: min(560px, calc(100% - 32px)); max-height: 94dvh; padding: 24px; overflow-y: auto; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.panel-head h2 { padding-top: 8px; font-size: 24px; }
+.panel p { max-width: 60ch; }
+.panel form > p + p { margin-top: 10px; }
+.panel .field select { display: block; width: 100%; margin-top: 6px; }
+.field-group { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 0 14px; }
+.field-help { margin-top: 8px; color: var(--soft-ink); }
+
+.picture-field { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.picture-field img { width: 116px; height: 92px; object-fit: contain; border-radius: 12px; background: var(--tile); }
+.picture-field .button:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.rows-field { margin-top: 22px; }
+.rows-field legend { padding: 0; font-weight: 600; }
+.rows-field > p { color: var(--soft-ink); }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 44px; align-items: center; gap: 10px; margin-top: 10px; }
+.form-row input { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 12px; font: 16px var(--font); }
+.form-row select { width: 100%; }
+.deal-row { grid-template-columns: 56px minmax(0, 1fr) 116px 44px; }
+.deal-row [name="part"]:has(+ [hidden]) { grid-column: span 2; }
+.amount { position: relative; }
+.amount input { padding-right: 58px; }
+.amount span { position: absolute; right: 12px; top: 11px; color: var(--soft-ink); }
+.deal-saving { margin-top: 14px; font-weight: 600; }
+
+.check { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; font-weight: 600; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--red); }
+
+/* Stays in view at the bottom of long forms */
+.form-foot { position: sticky; bottom: -24px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 10px 0 -24px; padding: 14px 0 24px; background: var(--white); }
+.form-error { flex: 1 1 100%; color: var(--red); font-weight: 600; }
+.form-error:empty { display: none; }
+
+@media (max-width: 640px) {
+  .panel { width: 100%; padding: 18px 16px; }
+  .form-foot .button { flex: 1; }
+  /* The size goes on a line of its own */
+  .deal-row { grid-template-columns: 52px minmax(0, 1fr) 44px; }
+  .deal-row [name="part"]:has(+ [hidden]) { grid-column: auto; }
+  .deal-row [name="size"] { grid-area: 2 / 2; }
+}
